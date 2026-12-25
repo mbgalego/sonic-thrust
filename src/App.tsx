@@ -342,7 +342,7 @@ export default function App() {
       // Remote manifest (bundled catalog), with bundled fallback
       let remote: TrackMetadata[] = DEFAULT_TRACKS;
       try {
-        const response = await fetch('/tracks/tracks.json');
+        const response = await fetch(import.meta.env.BASE_URL + 'tracks/tracks.json');
         if (response.ok) {
           const data: TrackMetadata[] = await response.json();
           if (Array.isArray(data) && data.length > 0) remote = data;

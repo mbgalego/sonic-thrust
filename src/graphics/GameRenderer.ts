@@ -104,7 +104,7 @@ export class GameRenderer {
     const img = new Image();
     img.onload = () => { this.deloreanImg = img; };
     img.onerror = () => { this.deloreanImg = null; };
-    img.src = encodeURI('/assets/skins/delorean.png');
+    img.src = encodeURI(import.meta.env.BASE_URL + 'assets/skins/delorean.png');
   }
 
   public setQuality(quality: 'high' | 'low'): void {

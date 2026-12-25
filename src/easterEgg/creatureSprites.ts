@@ -45,7 +45,7 @@ export async function loadCreatureFrames(): Promise<Record<'trex' | 'kong', Crea
 
     for (let i = 0; i < config.frameCount; i++) {
       const img = new Image()
-      img.src = `/assets/skins/frames/${type}_frame${i.toString().padStart(2, '0')}.png`
+      img.src = `${import.meta.env.BASE_URL}assets/skins/frames/${type}_frame${i.toString().padStart(2, '0')}.png`
       await new Promise<void>((resolve, reject) => {
         img.onload = () => resolve()
         img.onerror = () => reject(new Error(`Failed to load ${type}_frame${i}`))
