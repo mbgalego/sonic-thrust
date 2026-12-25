@@ -441,7 +441,7 @@ export class AudioEngine {
 
     const loadPromise = (async () => {
       // Try fetching from local file path (encodeURI handles spaces, hyphens, and brackets)
-      const trackPath = encodeURI(`/tracks/${track.filename}`);
+      const trackPath = encodeURI(import.meta.env.BASE_URL + 'tracks/' + track.filename);
       try {
         const response = await fetch(trackPath);
         if (response.ok) {
@@ -766,8 +766,8 @@ export class AudioEngine {
         await this.init();
         if (!this.ctx) return;
         const candidates = [
-          '/tracks/Sonic Thrust - Game Over.mp3',
-          '/tracks/Sonic Thrust - Game Over (alternative).mp3'
+          import.meta.env.BASE_URL + 'tracks/Sonic Thrust - Game Over.mp3',
+          import.meta.env.BASE_URL + 'tracks/Sonic Thrust - Game Over (alternative).mp3'
         ];
         const buffers: AudioBuffer[] = [];
         for (const url of candidates) {
@@ -852,7 +852,7 @@ export class AudioEngine {
   private async fetchAndDecodeMenuTheme(): Promise<AudioBuffer> {
     if (!this.ctx) throw new Error('AudioContext required');
     try {
-      const themeUrl = encodeURI('/tracks/Sonic Thrust - Main Menu Theme.mp3');
+      const themeUrl = encodeURI(import.meta.env.BASE_URL + 'tracks/Sonic Thrust - Main Menu Theme.mp3');
       const response = await fetch(themeUrl);
       if (response.ok) {
         const arrayBuffer = await response.arrayBuffer();
